@@ -1,0 +1,212 @@
+# Rules
+
+ 협업 규칙을 정리. 
+
+> Iwoo님 팀의 레포지토리의 룰을 가져와서 살릴 부분은 살리고, 저희가 논의한부분들을 담았습니다.
+
+- 테스트케이스가 있는 코드가 테스트케이스가 없는 코드보다 좋은 코드입니다. 최대한 테스트 가능한 단위로 쪼개어 개발합시다.
+
+목차
+
+- [프로젝트 관리](https://github.com/get-Pork-Belly/Webserv/wiki/협업규칙#프로젝트-관리)
+- [브랜치/커밋](https://github.com/get-Pork-Belly/Webserv/wiki/협업규칙#브랜치커밋)
+- [코딩컨벤션](https://github.com/get-Pork-Belly/Webserv/wiki/협업규칙#프로젝트-관리)
+- [클래스명세서](https://github.com/get-Pork-Belly/Webserv/wiki/협업규칙#코드명세서)
+
+# 프로젝트 관리
+
+프로젝트 카드는 `Backlog`, `Todo`, `In progress`, `Check`, `Done`로 카테고리를 나누어 관리한다.
+
+- ```
+  Backlog
+  ```
+
+  - 해야할 작업, 이슈를 자유롭게 카드로 등록.
+
+- ```
+  Todo
+  ```
+
+  - Backlog에 있는 카드 중 처리해야할 것들을 등록.
+  - 이 때 Backlog에 있는 카드를 그대로 등록하는게 아니라, 처리가능한 사이즈가 등록되도록 정제해야함.
+  - 카드의 성격을 표시한 태그도 이 때 입력.
+
+- ```
+  In progress
+  ```
+
+  - 작업 중인 카드를 등록. 참여한 팀원명은 태그로 표시.
+
+- ```
+  Check
+  ```
+
+  - 작업한 카드를 확인한 팀원은 태그에 Assignee에 등록.
+  - 태그에 자신의 이름이 있다면 이 때 삭제할 것.
+  - 3명이 모두 등록되면 Done으로 이동.
+
+- ```
+  Done
+  ```
+
+  - 처리가 끝난 카드들이 등록됨.
+
+# ~~코드명세서~~
+
+- ~~클래스 코드 작성시 명세서에 통해 '이름, 역할, 리턴값'을 클래스 명세서에 적고, A열에 '구현전'이라고 기입합니다.~~
+- ~~클래스 코드 외의 코드들은 카테고리 시트를 추가하여 적습니다.~~
+- ~~특이사항은 비고란에 남깁니다.~~
+- ~~예시를 적습니다.~~
+
+# 브랜치/커밋
+
+기본적으로 git flow 전략을 따르되, 사용 서비스가 아닌 점을 감안하여 관리합니다. 더 좋은 방식이 있다면 가감없이 공유합니다.
+
+1. 브랜치의 종류는 하단과 같습니다.
+
+- `master`: 완성된 version의 코드가 저장된 브랜치
+- `develop`: version up을 위해 개발이 진행되는 브랜치
+- `feat`: 특정 기능을 추가하기 위한 브랜치. 주로 `develop` 브랜치에서 분기합니다. ex) `feat/server-isValidRequest`: server클래스의 isValidRequest 함수를 추가하기 위한 브랜치
+
+1. 기본적인 작업은 팀 깃헙저장소에서 하되, 브랜치를 잘 분기하여 모듈화합니다.
+2. 팀 깃헙저장소에 PR을 요청한 경우 슬랙으로 알립니다.
+3. PR은 모든 팀원이 approve한 경우 PR을 요청한 팀원이 merge시킵니다.
+4. PR이 merge된 경우, 각 팀원은 작업을 멈추고 merge된 브랜치를 pull하여 자신의 코드와 동기화시킵니다.
+
+## Git commit message 규칙
+
+> commit 메세지는 제목과 본문으로 이루어 집니다...
+>
+> > 기본적으로 Commit message Template를 바탕으로 작성합니다.
+
+- 제목
+
+  - `<type>: <subject>` 의 형태를 따릅니다.
+
+  - 제목줄의 총 길이는 50줄을 넘지 않도록 합니다.
+
+  - 제목은 수정된 내용의 많은 부분을 내포하고 있어야 합니다. 끝에 마침표는 빼주세요!
+
+  - 제목줄은 명령어로 작성합니다.
+
+  - 본문과 제목에는 빈 줄을 넣어서 구분합니다. 제목줄 이후에는 한 줄을 반드시 공백으로 합니다.
+
+  - 사용되는
+
+     
+
+    ```
+    type
+    ```
+
+    은 아래와 같습니다.
+
+    ```
+    # Type can be
+    #   feat    : new feature (새로운 기능을 더한다. 기존의 ADD와 비슷하다.)
+    #   fix     : bug fix (에러 수정)
+    #   refactor: refactoring production code (fix나 style이 아닌 변화가 있을 때 사용한다.)
+    #   style   : formatting, missing semi colons, etc; no code change (기능에는 변화가 없지만, 코드의 스타일을 변경했을 때)
+    #   docs    : changes to documentation
+    #   test    : adding or refactoring tests
+    #             no production code change
+    #   chore   : updating grunt tasks etc
+    #             no production code change
+    ```
+
+- 본문
+
+  - 본문에는 `어떻게` 보다는 `왜`와 `무엇을` 설명합니다.
+  - 본문에 복록을 나타날 때는 `-`로 시작합니다.
+  - 본문의 라인의 최대 길이는 72줄입니다. 만약 단어가 72줄에 걸친다면 단어를 다음줄로 넘깁니다.
+
+# 코딩컨벤션
+
+상식적이고 일관적으로 적용합니다. 우린 상식인이다..!
+
+## 네이밍
+
+- 함수명
+  - 가장 앞글자는 소문자인 camel 스타일을 따른다. ex) void getForkBelly()
+- 변수명
+  - 소문자+snake 스타일을 따른다. ex) std::string table_name; // OK - lowercase with underscore.
+- 전역변수명
+  - `g_변수명`과 같은 42스타일을 따른다.
+- 클래스명
+  - 파스칼 스타일을 따른다. ex) class TableInfo
+- enum명
+  - 파스칼 스타일을 따른다. ex) enum FdSetType
+- 클래스 멤버변수
+  - 일반 변수명과 동일한 규칙 적용
+  - public 멤버변수는 사용하지 않는다.
+  - 멤버 함수 내에서 사용시 `this`
+- 클래스 멤버함수
+  - 함수네이밍 규칙을 따른다.
+- 구조체명
+  - 구조체명은 파스칼표기법을 따른다. (각 단어는 대문자로 시작) ex) `struct ServerConfig`
+- 파일명
+  - 클래스를 선언하거나 정의한 파일일 경우 클래스명과 동일하게 명명한다. ex) Class Human --> Human.hpp, Human.cpp
+  - 클래스를 선언하거나 정의한 파일이 아닐 경우, 소문자+snake 스타일을 따른다. ex) main.cpp
+  - 파일명은 되도록 상세하게 짓는다. ex) `http_server_logs.h` is better than `logs.h`
+- 클래스 복사생성자, 대입연산자에서 변수명은 `src`로 한다.
+
+## 포맷팅
+
+- pointer, 참조자 표시
+
+  - 변수명에 붙여적는다. ex) `std::string& sample`, `char* sample`
+
+- 클래스 멤버 함수내에서 `getter` , `setter` 를 사용하지 않고 멤버변수에 직접 접근한다.
+
+- 스코프
+
+  - 기본적으로 [BSD 스타일](https://namu.wiki/w/코딩 스타일)을 따른다.
+  - for, if문 등에서 하단에 single line으로 코딩된다면, 중괄호를 생략한다.
+
+- 컴파일시 `-Wall -Wextra -Werror -std=c++11`에서 경고메시지가 나오지 않도록 코딩한다.
+
+- `namespace`에 대해서만 namespace 키워드 옆에 괄호를 적는다. 예시참고.
+
+  - 예시
+
+    ```
+    namespace {
+    
+    int strlen(char* str)
+    {
+        return (i);
+    }
+    
+    }
+    ```
+
+- 패러미터
+
+  - void의 경우 아무것도 입력하지 않는다. ex) void getForkBelly()
+  - 타입뿐만아니라 인자명도 함께 입력한다. ex) void getForkBelly(int price)
+
+- 변수선언 위치
+
+  - 전체 함수에 쓰이는 변수는 함수 첫부분에 선언.
+  - 루프를 돌리기 위한 변수는 루프문 바로 앞에 선언.
+
+- 리턴값
+
+  - 리턴값에는 괄호를 친다. ex) return (res); - OK / return res; - Not OK
+
+- 클래스 생성시엔 공용스니펫을 기반으로 작성한다.
+
+- 접근자
+
+  - 클래스 내부 영역에서만 사용하는 함수는 private으로 선언한다.
+
+- if문 함수 리턴값 boolean 판별
+
+  - 함수 리턴값이 true인 경우엔 '==' 연산자 생략 ex) `if (isValid())`
+  - 함수 리턴값이 false인 경우엔 '== false' 조건문 적기. ex) `if is (isValid() == false)`
+
+## ~~주석~~
+
+- ~~기본적으로 한글로 작성하되, 프로젝트 마무리시 영어로 변환.~~
+- ~~주석작성시 [comment anchors](https://vscode.tistory.com/entry/Comment-Anchors)에서 하이라이팅되는 주석키워드를 바탕으로 성격을 밝혀적는다. ex) //TODO~~
+- ~~기본적으로 `//`로 작성하되, 프로젝트 마무리시 모든 주석을 `/**/`로 변환.~~
