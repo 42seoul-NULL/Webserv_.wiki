@@ -44,8 +44,34 @@ void				ft_bzero(void *s, size_t n);
 13. void ft_putendl_fd(const std::string &str, int fd);
     - ft_putstr_fd와 사용은 동일합니다. string 출력 후 개행을 출력합니다.
 
+----- 새로 추가된 함수 -----
+
 14. int ft_nbr_length(int n);
     - 새로 추가되었습니다. int 정수의 10진 숫자 형태의 자릿수를 리턴합니다.
 
 15. int get_next_line(int fd, std::string &line);
     - 외부의 std::string 참조자 line을 받아 이를 변경하는 get_next_line입니다.
+
+16. void FT_FD_ZERO(fd_set *p);
+    - FD_ZERO 매크로함수를 일반 함수로 재구현했습니다. fd_set의 모든 fd를 0으로 초기화합니다.
+
+17. void FT_FD_SET(int fd, fd_set *p);
+    - FD_SET 매크로함수를 일반 함수로 재구현했습니다. fd가 해당되는 fd_set 내의 비트를 1로 바꿔줍니다(해당 fd를 설정(set)합니다).
+
+18. int	FT_FD_ISSET(int fd, fd_set *p);
+    - FD_ISSET 매크로함수를 일반 함수로 재구현했습니다. fd에 해당하는 fd_set 비트가 1인지 확인합니다.
+
+19. void FT_FD_CLR(int fd, fd_set *p);
+    - FD_CLR 매크로함수를 일반 함수로 재구현했습니다. fd에 해당하는 fd_set 비트를 0으로 바꿔줍니다(해당 fd를 해제(clear)합니다).
+
+20. uint32_t ft_htonl(uint32_t val);
+    - htonl 매크로함수를 일반 함수로 재구현했습니다. host 바이트 순서로 된 long(4byte - 32bits로 통일) 자료형을 network 바이트 순서로 변환합니다.
+
+21. uint16_t ft_htons(uint16_t val);
+    - htons 매크로함수를 일반 함수로 재구현했습니다. host 바이트 순서로 된 short(2byte - 16bits) 자료형을 network 바이트 순서로 변환합니다.
+
+22. uint32_t ft_ntohl(uint32_t val);
+    - ft_ntohl 매크로함수를 일반 함수로 재구현했습니다. network 바이트 순서로 된 long(4byte - 32bits로 통일) 자료형을 host 바이트 순서로 변환합니다.
+
+23. uint16_t ft_ntohs(uint16_t val);
+    - ft_ntohs 매크로함수를 일반 함수로 재구현했습니다. network 바이트 순서로 된 short(2byte - 16bits) 자료형을 host 바이트 순서로 변환합니다.
