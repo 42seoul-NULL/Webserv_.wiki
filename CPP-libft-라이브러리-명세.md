@@ -26,7 +26,7 @@ void				ft_bzero(void *s, size_t n);
 7. bool ft_split(const std::string &target, const std::string& sep, std::vector<std::string> &saver);
     - const std::string& target: split할 문자열입니다.
     - const std::string& sep: 구분자입니다.
-    - std::vector<std::string> &saver: split한 문자열들이 담길 vector입니다. 외부의 vector의 레퍼런스로 받아 메모리 복사를 줄이도록 작성되었습니다.
+    - std::vector<std::string> &saver: split한 문자열들이 담길 vector입니다. 외부의 vector를 참조자로 받아 메모리 복사를 줄이도록 작성되었습니다.
 
 8. ft_strtrim: std::string에 대한 trim이 필요한 경우 재구현하도록 삭제하였습니다.
 
