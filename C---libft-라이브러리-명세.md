@@ -18,6 +18,7 @@ void				ft_bzero(void *s, size_t n);
 5. memory allocation 함수: calloc, strdup는 삭제하였습니다.
 
 ----- 이하 Part2 함수입니다 -----
+
 6. ft_substr, ft_strjoin: std::string의 메서드를 사용하도록 삭제하였습니다.
 
 7. bool ft_split(const std::string &target, const std::string& sep, std::vector<std::string> &saver);
