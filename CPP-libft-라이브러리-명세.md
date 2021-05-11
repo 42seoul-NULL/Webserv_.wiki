@@ -71,7 +71,7 @@ void				ft_bzero(void *s, size_t n);
     - htons 매크로함수를 일반 함수로 재구현했습니다. host 바이트 순서로 된 short(2byte - 16bits) 자료형을 network 바이트 순서로 변환합니다.
 
 22. uint32_t ft_ntohl(uint32_t val);
-    - ft_ntohl 매크로함수를 일반 함수로 재구현했습니다. network 바이트 순서로 된 long(4byte - 32bits로 통일) 자료형을 host 바이트 순서로 변환합니다.
+    - ntohl 매크로함수를 일반 함수로 재구현했습니다. network 바이트 순서로 된 long(4byte - 32bits로 통일) 자료형을 host 바이트 순서로 변환합니다.
 
 23. uint16_t ft_ntohs(uint16_t val);
-    - ft_ntohs 매크로함수를 일반 함수로 재구현했습니다. network 바이트 순서로 된 short(2byte - 16bits) 자료형을 host 바이트 순서로 변환합니다.
+    - ntohs 매크로함수를 일반 함수로 재구현했습니다. network 바이트 순서로 된 short(2byte - 16bits) 자료형을 host 바이트 순서로 변환합니다.
