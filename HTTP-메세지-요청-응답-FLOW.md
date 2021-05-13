@@ -62,8 +62,8 @@ Transfer-encoding: chunked
   0<CR><LF> // 마지막 청크
   ```
 
-### ~~Case#4, Content-length 와 Transfer-encoding: chunked 두 헤더가 모두 들어왔다.~~
+### Case#4, Content-length 와 Transfer-encoding: chunked 두 헤더가 모두 들어왔다.
 
 - 판단 : Error : 400번(Bad request) status code return
-- 사실상 고려할 수도,필요도 없는 케이스?
+- ~~사실상 고려할 수도,필요도 없는 케이스?~~
 
