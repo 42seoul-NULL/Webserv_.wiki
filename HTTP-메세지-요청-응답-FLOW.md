@@ -2,19 +2,13 @@
 
 ## 요청/응답 STATUS
 
-1. NOT_CONNECTED
-   - `read()` 가 시작되면 다음스탭으로
-2. HEADER_RECEVING
+1. HEADER_RECEIVING
    - 이번 READ에 `<CR><LF><CR><LF> `문자열이 들어왔을 때 다음 스탭.
-3. HEADER_RECEVED
-   - 헤더 파싱이 완료되면 다음 단계로 이동
-   - `Content-length` 또는 `Transfer-encoding: chunked` 헤더 에 따라 `BODY RECEIVE모드`를 결정
-4. HEADER_PARSED
-   - Case#1의 경우 6단계로, Case#1/2의 경우 5단계로
-5. BODY_RECEVING
-   - [Case#2/3](#case1-헤더에-content-length-필드가-없다)에 맞는 메소드로 BODY Receiving
-6. RECEIVE_FINISH
-7. (업데이트 예정)
+   - BODY SIZE 판단 기준 [Case#1의 경우 3단계로, Case#2/3의 경우 2단계](#case1-헤더에-content-length-필드가-없다)로 이동.
+2. BODY_RECEIVING
+   - Case#2/3 에 따라 별도로 구현된 메소드로 BODY Receiving 진행. 다 받으면 다음 단계로.
+3. RESPONSE_READY
+4. (업데이트 예정)
 
 
 
