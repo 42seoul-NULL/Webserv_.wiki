@@ -12,7 +12,7 @@
 4. HEADER_PARSED
    - Case#1의 경우 6단계로, Case#1/2의 경우 5단계로
 5. BODY_RECEVING
-   - [Case#2/3](###Case#2, 헤더에 Content-length 가 있다. ) 에 맞는 메소드로 BODY Receiving
+   - Case#2/3에 맞는 메소드로 BODY Receiving
 6. RECEIVE_FINISH
 7. (업데이트 예정)
 
