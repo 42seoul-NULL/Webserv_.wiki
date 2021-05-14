@@ -2,12 +2,19 @@
 
 ## 요청/응답 STATUS
 
-1. HEADER_RECEIVING
+1. REQUEST_RECEIVING
+2. RESPONSE_READY
+
+
+
+> 요청/응답 STATUS는 Nginx 가 보유중인 상태이기 때문에 아래 기존 정의했던 메세지 수신에서의 세부 단계는 Request 객체의 상태로 이전을 하는게 맞을듯.
+
+1. ~~HEADER_RECEIVING~~
    - 이번 READ에 `<CR><LF><CR><LF> `문자열이 들어왔을 때 다음 스탭.
    - BODY SIZE 판단 기준 [Case#1의 경우 3단계로, Case#2/3의 경우 2단계](#case1-헤더에-content-length-필드가-없다)로 이동.
-2. BODY_RECEIVING
+2. ~~BODY_RECEIVING~~
    - Case#2/3 에 따라 별도로 구현된 메소드로 BODY Receiving 진행. 다 받으면 다음 단계로.
-3. RESPONSE_READY
+3. ~~RESPONSE_READY~~
 4. (업데이트 예정)
 
 
@@ -66,4 +73,3 @@ Transfer-encoding: chunked
 
 - 판단 : Error : 400번(Bad request) status code return
 - ~~사실상 고려할 수도,필요도 없는 케이스?~~
-
