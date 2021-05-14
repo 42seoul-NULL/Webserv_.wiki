@@ -75,3 +75,10 @@ C로 작성된 libft에서 일부 함수를 없애고, 필요한 함수만 C++ �
 
 23. `uint16_t ft_ntohs(uint16_t val);`
     - `ntohs` 매크로함수를 일반 함수로 재구현했습니다. network 바이트 순서로 된 `short(2byte - 16bits)` 자료형을 host 바이트 순서로 변환합니다.
+
+24. `unsigned long ft_get_time(void);`
+    - ms 단위로 현재 시각을 리턴합니다.
+
+25. `int ft_atoi_hex(const std::string &str);`
+    - 16진 문자열을 int형으로 계산하여 반환합니다.
+
